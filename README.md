@@ -190,15 +190,17 @@ python -m ingestion.run --stage embed
 
 ## API
 
-Base path `/api` (single container) or `http://localhost:8000` (backend-only dev).
+All API endpoints below are relative to `/api`, including in backend-only dev.
+The local base URL is `http://localhost:8000/api`.
 
 | Endpoint | Purpose |
 |---|---|
-| `GET /search?q=` | Embed query, vector-search top 20 chunks, group by case, rank |
+| `GET /search?q=` | Semantic search (up to 30 ranked cases); queries shorter than the configured minimum (default 2 characters) browse up to 60 summarized cases instead | 
+| `GET /filters` | Available decade, state, and shape values for search filters |
 | `GET /case/{id}` | Full structured data + page-level text + links to original scans |
 | `GET /random` | One random case (powers "Case of the Day") |
 | `GET /stats` | Counts by decade, state, shape |
-| `GET /healthz` | Liveness (used by Railway healthcheck) |
+| `GET /healthz` | Liveness (used by Railway healthcheck); inspect the JSON `db` field separately for database reachability |
 
 Interactive docs at `/api/docs`.
 
