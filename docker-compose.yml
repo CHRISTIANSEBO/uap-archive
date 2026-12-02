@@ -8,7 +8,7 @@ services:
       POSTGRES_PASSWORD: uap
       POSTGRES_DB: uap_archive
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -24,12 +24,12 @@ services:
         condition: service_healthy
     environment:
       DATABASE_URL: postgresql://uap:uap@db:5432/uap_archive
-      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
       ANTHROPIC_MODEL: ${ANTHROPIC_MODEL:-claude-3-5-haiku-latest}
       DATA_DIR: /app/data
       PORT: "8000"
     ports:
-      - "8000:8000"
+      - "127.0.0.1:8000:8000"
     volumes:
       - ./data:/app/data
 
