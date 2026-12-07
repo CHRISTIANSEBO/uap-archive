@@ -133,7 +133,7 @@ docker compose exec app python -m ingestion.run --stage all
 
 ```bash
 # 1. Postgres + pgvector
-docker run -d --name uap-db -p 5432:5432 \
+docker run -d --name uap-db -p 127.0.0.1:5432:5432 \
   -e POSTGRES_USER=uap -e POSTGRES_PASSWORD=uap -e POSTGRES_DB=uap_archive \
   pgvector/pgvector:pg16
 
@@ -141,11 +141,15 @@ docker run -d --name uap-db -p 5432:5432 \
 python3.11 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env          # add ANTHROPIC_API_KEY
+set -a; . ./.env; set +a       # export settings for the API and ingestion commands
 uvicorn backend.app.main:app --reload --port 8000
 
 # 3. Frontend (separate shell)
 cd frontend && npm install && npm run dev   # http://localhost:5173
 ```
+
+For local ingestion, run the commands below in a shell with the same virtual
+environment and exported settings (repeat the activation and export in a new shell).
 
 Requires system `tesseract` and `poppler` (`pdftoppm`) for the pipeline:
 `brew install tesseract poppler` (macOS) or `apt-get install tesseract-ocr poppler-utils`.
