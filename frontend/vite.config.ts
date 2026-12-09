@@ -6,11 +6,12 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
+    strictPort: true, // Keep the documented local development URL stable.
     proxy: {
       "/api": {
         target: process.env.VITE_API_TARGET || "http://localhost:8000",
         changeOrigin: true,
-        rewrite: (p) => p.replace(/^\/api/, ""),
+        // FastAPI mounts its API at /api; preserve the prefix.
       },
       "/media": {
         target: process.env.VITE_API_TARGET || "http://localhost:8000",
